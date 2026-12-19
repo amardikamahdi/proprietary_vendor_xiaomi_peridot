@@ -29,7 +29,6 @@
 # OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF
 # ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 #=============================================================================
-import /vendor/etc/init/hw/init.qti.kernel.test.rc
 
 on early-init && property:ro.vendor.qti.load_dlkm.service=native
     start load_dlkm
@@ -56,7 +55,6 @@ on early-init
     write /proc/sys/kernel/firmware_config/force_sysfs_fallback 1
 
 on init
-    start vendor-early_eth
     start memory-boot
 
 on post-fs
@@ -183,13 +181,6 @@ service kernel-extra-free-kbytes /vendor/bin/sh /vendor/bin/init.kernel.extra_fr
 on property:vendor.memory.min_free_kbytes=*
     write /proc/sys/vm/min_free_kbytes ${vendor.memory.min_free_kbytes}
 
-service kernel-boot /vendor/bin/sh /vendor/bin/init.qti.kernel.sh
-    class core
-    user root
-    group root
-    disabled
-    oneshot
-
 service kernel-post-boot /vendor/bin/sh /vendor/bin/init.kernel.post_boot.sh
     class core
     user root
@@ -210,17 +201,10 @@ on property:sys.boot_completed=1
     write /sys/block/dm-0/queue/read_ahead_kb 512
     write /sys/block/dm-1/queue/read_ahead_kb 512
     write /sys/block/dm-2/queue/read_ahead_kb 512
-    start kernel-boot
     start kernel-post-boot
 
 on charger
     start kernel-post-boot
-
-service vendor.msm_irqbalance /vendor/bin/msm_irqbalance -f /system/vendor/etc/msm_irqbalance.conf
-    class core
-    user root
-    group root
-    disabled
 
 service gki.modprobe /vendor/bin/system_dlkm_modprobe.sh
     class main
@@ -248,11 +232,3 @@ service load_dlkm /vendor/bin/load_dlkm
     stdio_to_kmsg
     seclabel u:r:vendor_modprobe:s0
     oneshot
-
-service vendor-early_eth /vendor/bin/sh /vendor/bin/early_eth.sh
-    user net_admin
-    group system inet net_admin
-    capabilities NET_ADMIN
-    disabled
-    oneshot
-    timeout_period 2
