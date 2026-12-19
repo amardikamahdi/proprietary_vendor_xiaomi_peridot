@@ -39999,37 +39999,6 @@ cc_prebuilt_binary {
 }
 
 cc_prebuilt_binary {
-    name: "qconfigfunctest",
-    owner: "xiaomi",
-    target: {
-        android_arm64: {
-            srcs: [
-                "proprietary/vendor/bin/qconfigfunctest",
-            ],
-            shared_libs: [
-                "libutils",
-                "libcutils",
-                "liblog",
-                "vendor.qti.hardware.qconfig-V1-ndk",
-                "libjsoncpp",
-                "libbase",
-                "libbinder_ndk",
-                "libc++",
-                "libc",
-                "libm",
-                "libdl",
-            ],
-        },
-    },
-    compile_multilib: "64",
-    strip: {
-        none: true,
-    },
-    prefer: true,
-    soc_specific: true,
-}
-
-cc_prebuilt_binary {
     name: "qdcmss",
     owner: "xiaomi",
     target: {
