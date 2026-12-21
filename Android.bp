@@ -4636,39 +4636,6 @@ cc_prebuilt_library_shared {
 }
 
 cc_prebuilt_library_shared {
-    name: "libesesbprovision",
-    owner: "xiaomi",
-    strip: {
-        none: true,
-    },
-    target: {
-        android_arm64: {
-            srcs: [
-                "proprietary/vendor/lib64/libesesbprovision.so",
-            ],
-            shared_libs: [
-                "libhidlbase",
-                "libQSEEComAPI",
-                "libqcbor",
-                "libcutils",
-                "libutils",
-                "liblog",
-                "libqmi_cci",
-                "libqmiservices",
-                "libEseUtils",
-                "libc++",
-                "libc",
-                "libm",
-                "libdl",
-            ],
-        },
-    },
-    compile_multilib: "64",
-    prefer: true,
-    soc_specific: true,
-}
-
-cc_prebuilt_library_shared {
     name: "libeva",
     owner: "xiaomi",
     strip: {
@@ -37849,15 +37816,6 @@ prebuilt_etc_xml {
 }
 
 prebuilt_etc_xml {
-    name: "vendor.qti.diag.hal.service.xml",
-    owner: "xiaomi",
-    src: "proprietary/vendor/etc/vintf/manifest/vendor.qti.diag.hal.service.xml",
-    filename_from_src: true,
-    sub_dir: "vintf/manifest",
-    soc_specific: true,
-}
-
-prebuilt_etc_xml {
     name: "vendor.qti.hardware.alarm.xml",
     owner: "xiaomi",
     src: "proprietary/vendor/etc/vintf/manifest/vendor.qti.hardware.alarm.xml",
@@ -38348,39 +38306,6 @@ cc_prebuilt_binary {
                 "libcld80211",
                 "libperipheral_client",
                 "libmdmdetect",
-                "libc++",
-                "libc",
-                "libm",
-                "libdl",
-            ],
-        },
-    },
-    compile_multilib: "64",
-    strip: {
-        none: true,
-    },
-    prefer: true,
-    soc_specific: true,
-}
-
-cc_prebuilt_binary {
-    name: "diag-router",
-    owner: "xiaomi",
-    target: {
-        android_arm64: {
-            srcs: [
-                "proprietary/vendor/bin/diag-router",
-            ],
-            shared_libs: [
-                "libhidlbase",
-                "libutils",
-                "libqsocket",
-                "libqrtr",
-                "liblog",
-                "vendor.qti.diaghal@1.0_vendor",
-                "libhidlmemory",
-                "android.hidl.allocator@1.0",
-                "android.hidl.memory@1.0",
                 "libc++",
                 "libc",
                 "libm",
@@ -40567,14 +40492,6 @@ cc_prebuilt_binary {
     soc_specific: true,
 }
 
-sh_binary {
-    name: "vendor.qti.diag",
-    owner: "xiaomi",
-    src: "proprietary/vendor/bin/vendor.qti.diag.sh",
-    filename: "vendor.qti.diag.sh",
-    soc_specific: true,
-}
-
 cc_prebuilt_binary {
     name: "vendor.qti.qspmhal-service",
     owner: "xiaomi",
@@ -41140,4 +41057,54 @@ filegroup {
         "proprietary/vendor/etc/qcril_database/upgrade/other/0014_version_update_modules.sql",
         "proprietary/vendor/etc/qcril_database/upgrade/other/0015_version_add_iccid_clir_pref_table.sql",
     ],
+}
+
+prebuilt_etc_xml {
+    name: "vendor.qti.diag.hal.service.xml",
+    owner: "xiaomi",
+    src: "proprietary/vendor/etc/vintf/manifest/vendor.qti.diag.hal.service.xml",
+    filename_from_src: true,
+    sub_dir: "vintf/manifest",
+    soc_specific: true,
+}
+
+cc_prebuilt_binary {
+    name: "diag-router",
+    owner: "xiaomi",
+    target: {
+        android_arm64: {
+            srcs: [
+                "proprietary/vendor/bin/diag-router",
+            ],
+            shared_libs: [
+                "libhidlbase",
+                "libutils",
+                "libqsocket",
+                "libqrtr",
+                "liblog",
+                "vendor.qti.diaghal@1.0_vendor",
+                "libhidlmemory",
+                "android.hidl.allocator@1.0",
+                "android.hidl.memory@1.0",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    strip: {
+        none: true,
+    },
+    prefer: true,
+    soc_specific: true,
+}
+
+sh_binary {
+    name: "vendor.qti.diag",
+    owner: "xiaomi",
+    src: "proprietary/vendor/bin/vendor.qti.diag.sh",
+    filename: "vendor.qti.diag.sh",
+    soc_specific: true,
 }

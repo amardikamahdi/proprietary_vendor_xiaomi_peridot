@@ -1048,11 +1048,6 @@ PRODUCT_COPY_FILES += \
     vendor/xiaomi/peridot/proprietary/vendor/firmware/gmu_gen70900.bin:$(TARGET_COPY_OUT_VENDOR)/firmware/gmu_gen70900.bin \
     vendor/xiaomi/peridot/proprietary/vendor/libnfc-nxp_RF.conf:$(TARGET_COPY_OUT_VENDOR)/libnfc-nxp_RF.conf
 
-ifneq ($(TARGET_BUILD_VARIANT),user)
-PRODUCT_COPY_FILES += \
-    vendor/xiaomi/peridot/proprietary/vendor/etc/init/vendor.qti.diag_userdebug.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/vendor.qti.diag_userdebug.rc
-endif
-
 PRODUCT_PACKAGES += \
     vendor.qti.diaghal-V1-ndk \
     btaudio_offload_if \
@@ -1206,7 +1201,6 @@ PRODUCT_PACKAGES += \
     libeai_fixed \
     libeai_float \
     libengineplugin \
-    libesesbprovision \
     libeva \
     libeva_util \
     libface3d_dev \
@@ -2427,11 +2421,6 @@ PRODUCT_PACKAGES += \
     vendor.qti.camera.provider-service_64 \
     vendor.xiaomi.sensor.citsensorservice.aidl
 
-PRODUCT_PACKAGES_DEBUG += \
-    diag-router \
-    vendor.qti.diag \
-    vendor.qti.diag.hal.service.xml
-
 PRODUCT_PACKAGES += \
     vendor_lib_rfsa_adsp_libCalculator_skel_so \
     vendor_lib_rfsa_adsp_libSnpeHtpV75Skel_so \
@@ -2451,3 +2440,15 @@ PRODUCT_PACKAGES += \
 
 PRODUCT_BOOT_JARS += \
     WfdCommon
+
+ifneq ($(TARGET_BUILD_VARIANT),user)
+
+PRODUCT_COPY_FILES += \
+    vendor/xiaomi/peridot/proprietary/vendor/etc/init/vendor.qti.diag_userdebug.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/vendor.qti.diag_userdebug.rc
+
+PRODUCT_PACKAGES += \
+    vendor.qti.diag.hal.service.xml \
+    diag-router \
+    vendor.qti.diag
+
+endif
